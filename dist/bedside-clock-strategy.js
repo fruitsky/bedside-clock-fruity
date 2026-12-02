@@ -7,8 +7,8 @@
  * reachable at /<dashboard>/setup afterwards.
  */
 
-const VERSION = "0.2.2";
-const STRATEGY_TYPE = "custom:bedside-clock";
+const VERSION = "0.2.2-muted.1";
+const STRATEGY_TYPE = "custom:bedside-clock-muted";
 
 /* ------------------------------------------------------------------ */
 /* Device profiles - everything that differs between screens lives here */
@@ -1095,7 +1095,7 @@ function babyView(cfg, base) {
               zoomable: true,
               lazy_load: false,
               auto_play: ["visible", "selected"],
-              auto_unmute: ["selected", "visible"],
+              auto_unmute: [],
               transition_effect: "none",
               show_image_during_load: false,
               auto_pause: ["hidden"],
@@ -1178,7 +1178,7 @@ function camerasView(cfg, base) {
               zoomable: true,
               auto_play: ["visible", "selected"],
               auto_mute: ["hidden"],
-              auto_unmute: ["visible"],
+              auto_unmute: [],
               transition_effect: "slide",
               ...(grid ? { display: { mode: "grid", grid_columns: 2 } } : {}),
             },
@@ -1585,7 +1585,7 @@ function setupView() {
     title: "Setup",
     subview: true,
     icon: "mdi:cog",
-    cards: [{ type: "custom:bedside-clock-setup-card" }],
+    cards: [{ type: "custom:bedside-clock-muted-setup-card" }],
   };
 }
 
@@ -1729,10 +1729,10 @@ class BedsideClockStrategy extends HTMLElement {
     return generateDashboard(config, hass, cfg.configured ? await settleMissing(cfg) : [], cfg.configured ? await resolvePalette(cfg) : undefined);
   }
   static async getConfigElement() {
-    return document.createElement("bedside-clock-editor");
+    return document.createElement("bedside-clock-muted-editor");
   }
 }
-customElements.define("ll-strategy-bedside-clock", BedsideClockStrategy);
+customElements.define("ll-strategy-bedside-clock-muted", BedsideClockStrategy);
 
 /* ------------------------------------------------------------------ */
 /* Editor (used as strategy editor and as the setup card)               */
@@ -1887,7 +1887,7 @@ class BedsideClockEditor extends HTMLElement {
 
   setConfig(config) {
     // Called with the card config when used as a card, or the strategy config when used as the editor.
-    if (config && config.type === "custom:bedside-clock-setup-card") {
+    if (config && config.type === "custom:bedside-clock-muted-setup-card") {
       this._standalone = true;
       this._config = normaliseConfig(this._saved || {});
     } else {
@@ -2659,14 +2659,14 @@ class BedsideClockEditor extends HTMLElement {
     }
   }
 }
-customElements.define("bedside-clock-editor", BedsideClockEditor);
+customElements.define("bedside-clock-muted-editor", BedsideClockEditor);
 
 // The setup card is the same element with a different tag so HA can place it in a view.
 class BedsideClockSetupCard extends BedsideClockEditor {}
-customElements.define("bedside-clock-setup-card", BedsideClockSetupCard);
+customElements.define("bedside-clock-muted-setup-card", BedsideClockSetupCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
-  type: "bedside-clock-setup-card",
+  type: "bedside-clock-muted-setup-card",
   name: "Echo Dashboard setup",
   description: "Configuration UI for The Stock Pot's Echo Dashboard strategy.",
 });
